@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
         xmlns:local="clr-namespace:_2026_WpfApp6"
         mc:Ignorable="d"
         Title="AQI空氣品質檢測 ver1" Height="1000" Width="1400">
@@ -18,8 +19,8 @@
             <ColumnDefinition Width="600*"/>
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Orientation="Horizontal" Height="80" Background="AliceBlue">
-            <Label Content="AQI空氣品質檢測網址" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            <TextBox x:Name="UrlTextBox" Width="1000" Height="40" Margin="10,0,0,0"/>
+            <Label Content="AQI空氣品質檢測網址" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30,0,0,0"/>
+            <TextBox x:Name="UrlTextBox" Width="1000" Height="40" Margin="5,0,0,0" FontSize="16"/>
             <Button x:Name="GetAqiButton" Content="取得AQI" Width="100" Height="38" Margin="20,0,0,0" FontSize="16" />
         </StackPanel>
         <Border Grid.Row="1" Margin="2" BorderBrush="Red" BorderThickness="1">
@@ -29,9 +30,14 @@
         <Border Grid.Row="1" Grid.Column="2" Margin="2" BorderBrush="Blue" BorderThickness="1">
             <WrapPanel/>
         </Border>
-        <StatusBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Height="30" Background="LightGray">
+        <lvc:CartesianChart x:Name="AqiChart" Grid.Column="2" Grid.Row="1" Margin="2" BorderBrush="Black">
+            <lvc:CartesianChart.AxisX>
+                <lvc:Axis Title="數值" FontSize="14"/>
+            </lvc:CartesianChart.AxisX>
+        </lvc:CartesianChart>
+        <StatusBar Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Background="LightGray">
             <StatusBarItem>
-                <TextBlock x:Name="StatusTextBlock" Text="Ready" FontSize="14"/>
+                <TextBlock x:Name="StatusTextBlock" Text="就緒" FontSize="14"/>
             </StatusBarItem>
         </StatusBar>
     </Grid>
